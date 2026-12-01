@@ -1,0 +1,44 @@
+# Environment variables
+.env
+backend/.env
+frontend/.env
+*.env.local
+
+# Node.js
+node_modules/
+dist/
+build/
+.npm
+
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases & uploads
+*.db
+*.sqlite
+*.sqlite3
+data/
+uploads/
+backend/uploads/
+generated_reports/
+test_samples/
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
