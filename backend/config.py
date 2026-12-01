@@ -5,9 +5,13 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 DEFAULT_GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'gradeassist.db'}").strip()
+
+_default_db = "sqlite:////tmp/gradeassist.db" if IS_VERCEL else f"sqlite:///{BASE_DIR / 'gradeassist.db'}"
+DATABASE_URL = os.getenv("DATABASE_URL", _default_db).strip()
 
 CORS_ORIGINS = [
     origin.strip()
@@ -42,8 +46,12 @@ def get_available_models():
             "openai/gpt-oss-20b"
         ]
 
-AVAILABLE_MODELS = get_available_models()
+AVAILABLE_MODELS = [
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-20b"
+]
 
 MAX_FILE_SIZE = 15 * 1024 * 1024  # 15 MB
-UPLOAD_DIR = BASE_DIR / "uploads"
+UPLOAD_DIR = Path("/tmp/uploads") if IS_VERCEL else (BASE_DIR / "uploads")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)

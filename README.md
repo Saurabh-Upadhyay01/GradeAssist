@@ -202,28 +202,20 @@ npm run build
 
 ## ☁️ Deployment Instructions
 
-### 1. Deploy Frontend to Vercel
+### Option A: All-in-One Deployment on Vercel (Free — Frontend + FastAPI Backend)
+Both the React frontend and FastAPI backend can be hosted together in a single Vercel project using `vercel.json`, `api/index.py`, and root `requirements.txt`:
 1. Push your repository to GitHub.
-2. In Vercel, import the repository.
-3. Set **Root Directory** to `frontend`.
-4. Framework Preset: **Vite**.
-5. Build Command: `npm run build`.
-6. Output Directory: `dist`.
-7. Set Environment Variable: `VITE_API_URL=https://your-backend.onrender.com`.
-8. Deploy! (Routing is pre-configured via `frontend/vercel.json`).
-
-### 2. Deploy Backend to Render
-1. In Render, select **New Web Service** and connect your repository.
-2. Root Directory: `.`
-3. Runtime: **Python 3**.
-4. Build Command: `pip install -r backend/requirements.txt`.
-5. Start Command: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`.
-6. Add Environment Variables:
+2. In Vercel, import the repository (`GradeAssist`) and keep **Root Directory** as `.` (project root, NOT `frontend`).
+3. Leave Build & Output settings at default (Vercel reads root `vercel.json`).
+4. Add **Environment Variables** in Vercel:
    - `GROQ_API_KEY`: your Groq API key
-   - `GROQ_MODEL`: `llama-3.3-70b-versatile`
-   - `CORS_ORIGINS`: your Vercel frontend URL
-   - `DATABASE_URL`: `sqlite:///./gradeassist.db` (or a managed PostgreSQL connection string)
-7. Pre-configured via `render.yaml`.
+   - `GROQ_MODEL`: `openai/gpt-oss-120b`
+   - `DATABASE_URL` *(optional)*: A managed PostgreSQL URL (e.g., free Neon or Supabase Postgres) for persistent cloud storage. If omitted, GradeAssist uses `/tmp/gradeassist.db` (ephemeral across cold starts).
+5. Click **Deploy!** (Do **not** set `VITE_API_URL`, as frontend and backend share the same domain).
+
+### Option B: Split Deployment (Vercel Frontend + Render Backend)
+1. **Frontend (Vercel):** Set **Root Directory** to `frontend`, Framework Preset **Vite**, and `VITE_API_URL=https://your-backend.onrender.com`.
+2. **Backend (Render):** Use `render.yaml` (`plan: free`, `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`) and set `GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-120b`, and `CORS_ORIGINS`.
 
 ---
 

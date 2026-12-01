@@ -1,5 +1,43 @@
+import io
 from typing import Dict, Any
-import fitz
+
+try:
+    import fitz  # PyMuPDF
+except ImportError:
+    fitz = None
+
+try:
+    import pypdf
+except ImportError:
+    pypdf = None
+
+
+def _extract_pages_with_pymupdf(pdf_bytes: bytes, max_pages: int):
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    page_count = len(doc)
+    extracted_pages = []
+    total_chars = 0
+    for page_idx in range(min(page_count, max_pages)):
+        page_text = doc[page_idx].get_text("text").strip()
+        total_chars += len(page_text)
+        if page_text:
+            extracted_pages.append(f"--- Page {page_idx + 1} ---\n{page_text}")
+    doc.close()
+    return page_count, extracted_pages, total_chars
+
+
+def _extract_pages_with_pypdf(pdf_bytes: bytes, max_pages: int):
+    reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
+    page_count = len(reader.pages)
+    extracted_pages = []
+    total_chars = 0
+    for page_idx in range(min(page_count, max_pages)):
+        page_text = (reader.pages[page_idx].extract_text() or "").strip()
+        total_chars += len(page_text)
+        if page_text:
+            extracted_pages.append(f"--- Page {page_idx + 1} ---\n{page_text}")
+    return page_count, extracted_pages, total_chars
+
 
 def extract_text_from_pdf_bytes(pdf_bytes: bytes, max_pages: int = 50) -> Dict[str, Any]:
     if not pdf_bytes:
@@ -13,9 +51,13 @@ def extract_text_from_pdf_bytes(pdf_bytes: bytes, max_pages: int = 50) -> Dict[s
         }
 
     try:
-        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-        page_count = len(doc)
-        
+        if fitz is not None:
+            page_count, extracted_pages, total_chars = _extract_pages_with_pymupdf(pdf_bytes, max_pages)
+        elif pypdf is not None:
+            page_count, extracted_pages, total_chars = _extract_pages_with_pypdf(pdf_bytes, max_pages)
+        else:
+            raise RuntimeError("No PDF extraction library (pymupdf or pypdf) is installed.")
+
         if page_count == 0:
             return {
                 "success": False,
@@ -25,19 +67,6 @@ def extract_text_from_pdf_bytes(pdf_bytes: bytes, max_pages: int = 50) -> Dict[s
                 "is_scanned_or_empty": True,
                 "error_message": "The PDF document contains 0 pages."
             }
-
-        extracted_pages = []
-        total_chars = 0
-        pages_to_read = min(page_count, max_pages)
-
-        for page_idx in range(pages_to_read):
-            page = doc[page_idx]
-            page_text = page.get_text("text").strip()
-            total_chars += len(page_text)
-            if page_text:
-                extracted_pages.append(f"--- Page {page_idx + 1} ---\n{page_text}")
-
-        doc.close()
 
         combined_text = "\n\n".join(extracted_pages).strip()
         avg_chars_per_page = total_chars / page_count if page_count > 0 else 0

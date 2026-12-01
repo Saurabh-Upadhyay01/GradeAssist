@@ -28,7 +28,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Startup Database Initialization
+# Startup Database Initialization (also invoked immediately for serverless cold starts)
+init_db()
+
 @app.on_event("startup")
 def on_startup():
     init_db()
