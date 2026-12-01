@@ -1,8 +1,8 @@
 from typing import Dict, Any, List, Optional, Callable
 from sqlalchemy.orm import Session
-from backend.workflow.graph import grading_graph
-from backend.workflow.state import GradingWorkflowState
-from backend.database.operations import create_evaluation
+from workflow.graph import grading_graph
+from workflow.state import GradingWorkflowState
+from database.operations import create_evaluation
 
 AGENT_STEPS = [
     ("submission_analyzer", "Analyzing Submission & Extracting Components"),

@@ -1,8 +1,8 @@
 from typing import Dict, Any
-from backend.workflow.state import GradingWorkflowState
-from backend.agents.prompts import SUBMISSION_ANALYZER_SYSTEM_PROMPT
-from backend.agents.llm_client import invoke_llm_json
-from backend.utils.validators import validate_python_code_statically
+from workflow.state import GradingWorkflowState
+from agents.prompts import SUBMISSION_ANALYZER_SYSTEM_PROMPT
+from agents.llm_client import invoke_llm_json
+from utils.validators import validate_python_code_statically
 
 def submission_analyzer_node(state: GradingWorkflowState) -> Dict[str, Any]:
     content = state.get("raw_submission_content", "").strip()

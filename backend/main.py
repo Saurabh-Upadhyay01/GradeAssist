@@ -1,14 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.config import CORS_ORIGINS
-from backend.database.db import init_db
+from config import CORS_ORIGINS
+from database.db import init_db
 
-from backend.api.health import router as health_router
-from backend.api.dashboard import router as dashboard_router
-from backend.api.submissions import router as submissions_router
-from backend.api.evaluations import router as evaluations_router
-from backend.api.review import router as review_router
-from backend.api.reports import router as reports_router
+from api.health import router as health_router
+from api.dashboard import router as dashboard_router
+from api.submissions import router as submissions_router
+from api.evaluations import router as evaluations_router
+from api.review import router as review_router
+from api.reports import router as reports_router
 
 app = FastAPI(
     title="GradeAssist API",

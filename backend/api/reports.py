@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
-from backend.database.db import get_db
-from backend.database.operations import get_evaluation
-from backend.api.evaluations import format_evaluation_detail
-from backend.utils.pdf_generator import generate_evaluation_pdf_report
+from database.db import get_db
+from database.operations import get_evaluation
+from api.evaluations import format_evaluation_detail
+from utils.pdf_generator import generate_evaluation_pdf_report
 
 router = APIRouter(prefix="/api/reports", tags=["Reports"])
 

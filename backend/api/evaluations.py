@@ -2,14 +2,14 @@ import json
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from typing import Optional, List
-from backend.database.db import get_db
-from backend.database.operations import (
+from database.db import get_db
+from database.operations import (
     create_assignment, create_rubric, create_submission,
     get_evaluation, list_evaluations, delete_evaluation
 )
-from backend.schemas.evaluation import EvaluationCreateRequest, EvaluationDetailResponse
-from backend.workflow.supervisor import run_grading_workflow
-from backend.config import GROQ_API_KEY
+from schemas.evaluation import EvaluationCreateRequest, EvaluationDetailResponse
+from workflow.supervisor import run_grading_workflow
+from config import GROQ_API_KEY
 
 router = APIRouter(prefix="/api/evaluations", tags=["Evaluations"])
 

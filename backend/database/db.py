@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, Session
-from backend.config import DATABASE_URL
-from backend.database.models import Base
+from config import DATABASE_URL
+from database.models import Base
 
 # Normalize postgres:// to postgresql:// for SQLAlchemy 2.0 compatibility
 db_url = DATABASE_URL

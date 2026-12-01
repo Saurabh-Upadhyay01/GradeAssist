@@ -1,7 +1,7 @@
 from typing import Dict, Any
-from backend.workflow.state import GradingWorkflowState
-from backend.agents.prompts import VERIFIER_AGENT_SYSTEM_PROMPT
-from backend.agents.llm_client import invoke_llm_json
+from workflow.state import GradingWorkflowState
+from agents.prompts import VERIFIER_AGENT_SYSTEM_PROMPT
+from agents.llm_client import invoke_llm_json
 
 def verifier_agent_node(state: GradingWorkflowState) -> Dict[str, Any]:
     content = state.get("raw_submission_content", "")

@@ -3,7 +3,7 @@ import uuid
 from typing import List, Dict, Any, Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-from backend.database.models import (
+from database.models import (
     Assignment, Rubric, RubricCriterion, Submission,
     Evaluation, EvaluationCriterionScore
 )

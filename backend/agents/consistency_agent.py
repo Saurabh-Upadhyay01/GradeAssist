@@ -1,7 +1,7 @@
 from typing import Dict, Any
-from backend.workflow.state import GradingWorkflowState
-from backend.agents.prompts import CONSISTENCY_AGENT_SYSTEM_PROMPT
-from backend.agents.llm_client import invoke_llm_json
+from workflow.state import GradingWorkflowState
+from agents.prompts import CONSISTENCY_AGENT_SYSTEM_PROMPT
+from agents.llm_client import invoke_llm_json
 
 def consistency_agent_node(state: GradingWorkflowState) -> Dict[str, Any]:
     grading = state.get("grading_results", {})

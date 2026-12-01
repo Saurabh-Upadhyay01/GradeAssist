@@ -1,13 +1,13 @@
 from langgraph.graph import StateGraph, START, END
-from backend.workflow.state import GradingWorkflowState
+from workflow.state import GradingWorkflowState
 
-from backend.agents.submission_analyzer import submission_analyzer_node
-from backend.agents.rubric_analyzer import rubric_analyzer_node
-from backend.agents.grading_agent import grading_agent_node
-from backend.agents.feedback_agent import feedback_agent_node
-from backend.agents.consistency_agent import consistency_agent_node
-from backend.agents.integrity_agent import integrity_agent_node
-from backend.agents.verifier_agent import verifier_agent_node
+from agents.submission_analyzer import submission_analyzer_node
+from agents.rubric_analyzer import rubric_analyzer_node
+from agents.grading_agent import grading_agent_node
+from agents.feedback_agent import feedback_agent_node
+from agents.consistency_agent import consistency_agent_node
+from agents.integrity_agent import integrity_agent_node
+from agents.verifier_agent import verifier_agent_node
 
 def build_grading_graph():
     builder = StateGraph(GradingWorkflowState)

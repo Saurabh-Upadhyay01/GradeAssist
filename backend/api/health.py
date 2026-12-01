@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from backend.config import GROQ_API_KEY, DEFAULT_GROQ_MODEL, get_available_models
+from config import GROQ_API_KEY, DEFAULT_GROQ_MODEL, get_available_models
 
 router = APIRouter(prefix="/api/health", tags=["Health"])
 

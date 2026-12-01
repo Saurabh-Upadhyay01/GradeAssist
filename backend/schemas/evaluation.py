@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 from typing import List, Dict, Any, Optional
-from backend.schemas.rubric import CriterionCreate
+from schemas.rubric import CriterionCreate
 
 class EvaluationCreateRequest(BaseModel):
     assignment_title: str = Field(..., min_length=1)

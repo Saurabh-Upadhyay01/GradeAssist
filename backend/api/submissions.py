@@ -1,10 +1,10 @@
 import os
 import io
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
-from backend.utils.pdf_extractor import extract_text_from_pdf_bytes
-from backend.utils.validators import validate_python_code_statically
-from backend.utils.helpers import SAMPLE_RUBRICS, SAMPLE_SUBMISSIONS
-from backend.config import MAX_FILE_SIZE
+from utils.pdf_extractor import extract_text_from_pdf_bytes
+from utils.validators import validate_python_code_statically
+from utils.helpers import SAMPLE_RUBRICS, SAMPLE_SUBMISSIONS
+from config import MAX_FILE_SIZE
 
 router = APIRouter(prefix="/api/submissions", tags=["Submissions"])
 

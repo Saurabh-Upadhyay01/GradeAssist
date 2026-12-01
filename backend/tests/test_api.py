@@ -1,9 +1,16 @@
 import os
+import sys
 import unittest
+from pathlib import Path
+
+_BACKEND_DIR = str(Path(__file__).resolve().parent.parent)
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
+
 from fastapi.testclient import TestClient
-from backend.main import app
-from backend.database.db import init_db
-from backend.utils.helpers import SAMPLE_RUBRICS, SAMPLE_SUBMISSIONS
+from main import app
+from database.db import init_db
+from utils.helpers import SAMPLE_RUBRICS, SAMPLE_SUBMISSIONS
 
 client = TestClient(app)
 

@@ -3,7 +3,7 @@ import re
 from typing import Dict, Any, Optional
 from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage, HumanMessage
-from backend.config import GROQ_API_KEY, DEFAULT_GROQ_MODEL
+from config import GROQ_API_KEY, DEFAULT_GROQ_MODEL
 
 def clean_json_response(raw_text: str) -> str:
     text = raw_text.strip()

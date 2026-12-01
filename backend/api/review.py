@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from backend.database.db import get_db
-from backend.database.operations import update_teacher_review, get_evaluation
-from backend.schemas.review import TeacherReviewUpdateRequest
-from backend.api.evaluations import format_evaluation_detail
+from database.db import get_db
+from database.operations import update_teacher_review, get_evaluation
+from schemas.review import TeacherReviewUpdateRequest
+from api.evaluations import format_evaluation_detail
 
 router = APIRouter(prefix="/api/review", tags=["Teacher Review"])
 
